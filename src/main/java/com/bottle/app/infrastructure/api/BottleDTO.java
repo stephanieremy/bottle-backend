@@ -15,5 +15,6 @@ public record BottleDTO(
         Integer quantity,
         Double price,
         Integer score,
-        String name
+        String name,
+        String notes
 ) {}

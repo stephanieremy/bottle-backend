@@ -22,4 +22,5 @@ public class Bottle {
     private Double price;
     private Integer score;
     private String name;
+    private String notes;
 }
