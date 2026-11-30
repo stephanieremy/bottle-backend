@@ -9,6 +9,7 @@ import java.util.UUID;
 public record BottleDTO(
         UUID id,
         String name,
+        String cuvee,
         String appellation,
         WineRegion region,
         String customRegion,

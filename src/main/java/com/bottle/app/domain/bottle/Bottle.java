@@ -16,6 +16,7 @@ public class Bottle {
     @MongoId
     private UUID id;
     private String name;
+    private String cuvee;
     private String appellation;
     private WineRegion region;
     private String customRegion;

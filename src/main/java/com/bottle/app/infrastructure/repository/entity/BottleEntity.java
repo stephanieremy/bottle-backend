@@ -24,6 +24,7 @@ public class BottleEntity {
     @Id
     private UUID id;
     private String name;
+    private String cuvee;
     private String appellation;
     private WineRegion region;
     private String customRegion;

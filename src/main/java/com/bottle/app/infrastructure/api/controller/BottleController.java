@@ -48,10 +48,10 @@ public class BottleController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Quantity must be zero or greater.");
         }
         return bottleMapper.toBottleDTO(
-                bottleUseCase.updateTasting(id, request.quantity(), request.notes()));
+                bottleUseCase.updateTasting(id, request.quantity(), request.notes(), request.cuvee()));
     }
 
-    public record TastingUpdate(Integer quantity, String notes) {}
+    public record TastingUpdate(Integer quantity, String notes, String cuvee) {}
 
 
 }

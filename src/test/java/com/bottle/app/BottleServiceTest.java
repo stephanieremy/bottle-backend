@@ -58,11 +58,13 @@ class BottleServiceTest {
     void createBottle_shouldReturnSavedBottle() {
         Bottle bottle = new Bottle();
         bottle.setName("Château Margaux");
+        bottle.setCuvee("  Pavillon Rouge  ");
         when(bottleRepository.save(bottle)).thenReturn(bottle);
 
         Bottle result = bottleService.createBottle(bottle);
 
         assertThat(result.getName()).isEqualTo("Château Margaux");
+        assertThat(result.getCuvee()).isEqualTo("Pavillon Rouge");
     }
 
     @Test
@@ -79,9 +81,9 @@ class BottleServiceTest {
     @Test
     void updateTasting_shouldReportMissingBottle() {
         UUID id = UUID.randomUUID();
-        when(bottleRepository.updateTasting(id, 0, "Prête à boire")).thenReturn(Optional.empty());
+        when(bottleRepository.updateTasting(id, 0, "Prête à boire", null)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> bottleService.updateTasting(id, 0, "Prête à boire"))
+        assertThatThrownBy(() -> bottleService.updateTasting(id, 0, "Prête à boire", null))
                 .isInstanceOf(BottleNotFoundException.class);
     }
 

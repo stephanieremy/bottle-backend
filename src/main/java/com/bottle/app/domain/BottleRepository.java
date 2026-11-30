@@ -13,5 +13,5 @@ public interface BottleRepository {
     Bottle save(Bottle bottle);
     List<Bottle> findAll(WineType type);
     List<Bottle> findAll(WineType type, Boolean archived);
-    Optional<Bottle> updateTasting(UUID id, int quantity, String notes);
+    Optional<Bottle> updateTasting(UUID id, int quantity, String notes, String cuvee);
 }
