@@ -65,12 +65,20 @@ public class BottleRepositoryAdapter implements BottleRepository {
     }
 
     @Override
-    public Optional<Bottle> updateTasting(UUID id, int quantity, String notes) {
+    public Optional<Bottle> updateTasting(UUID id, int quantity, String notes, String cuvee) {
         Update update = new Update()
                 .set("quantity", quantity)
                 .set("notes", notes)
                 .set("archived", quantity == 0)
                 .set("updateDate", LocalDateTime.now());
+        // An omitted cuvée leaves the existing value untouched.
+        if (cuvee != null) {
+            if (cuvee.isEmpty()) {
+                update.unset("cuvee");
+            } else {
+                update.set("cuvee", cuvee);
+            }
+        }
         FindAndModifyOptions options = FindAndModifyOptions.options().returnNew(true);
         BottleEntity updated = mongoTemplate.findAndModify(
                 Query.query(Criteria.where("_id").is(id)), update, options, BottleEntity.class);

@@ -11,5 +11,5 @@ public interface BottleUseCase {
     Bottle findById(UUID id);
     List<Bottle> findAllBottles(WineType type);
     List<Bottle> findAllBottles(WineType type, Boolean archived);
-    Bottle updateTasting(UUID id, int quantity, String notes);
+    Bottle updateTasting(UUID id, int quantity, String notes, String cuvee);
 }
