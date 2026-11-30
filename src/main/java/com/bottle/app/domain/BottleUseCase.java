@@ -10,4 +10,6 @@ public interface BottleUseCase {
     Bottle createBottle(Bottle bottle);
     Bottle findById(UUID id);
     List<Bottle> findAllBottles(WineType type);
+    List<Bottle> findAllBottles(WineType type, Boolean archived);
+    Bottle updateTasting(UUID id, int quantity, String notes);
 }

@@ -22,6 +22,7 @@ private final BottleRepository bottleRepository;
 
     public Bottle createBottle(Bottle bottle){
         bottle.setId(UUID.randomUUID());
+        bottle.setArchived(Integer.valueOf(0).equals(bottle.getQuantity()));
         return bottleRepository.save(bottle);
     }
 
@@ -31,6 +32,15 @@ private final BottleRepository bottleRepository;
 
     public List<Bottle> findAllBottles(WineType type){
         return bottleRepository.findAll(type);
+    }
+
+    public List<Bottle> findAllBottles(WineType type, Boolean archived) {
+        return archived == null ? findAllBottles(type) : bottleRepository.findAll(type, archived);
+    }
+
+    public Bottle updateTasting(UUID id, int quantity, String notes) {
+        return bottleRepository.updateTasting(id, quantity, notes)
+                .orElseThrow(() -> new BottleNotFoundException("Bottle not found."));
     }
 
 }

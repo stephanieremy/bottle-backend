@@ -5,11 +5,14 @@ import com.bottle.app.domain.bottle.Bottle;
 import com.bottle.app.domain.bottle.WineType;
 import com.bottle.app.infrastructure.repository.entity.BottleEntity;
 import com.bottle.app.infrastructure.repository.mapper.BottleRepositoryMapper;
+import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -45,7 +48,38 @@ public class BottleRepositoryAdapter implements BottleRepository {
 
     @Override
     public List<Bottle> findAll(WineType type) {
-        return bottleRepositoryMapper.toBottleList(bottleMongoRepository.findAllByType(type));
+        return findAll(type, null);
+    }
+
+    @Override
+    public List<Bottle> findAll(WineType type, Boolean archived) {
+        Query query = new Query();
+        if (type != null) {
+            query.addCriteria(Criteria.where("type").is(type));
+        }
+        if (archived != null) {
+            Criteria criteria = Criteria.where("archived");
+            query.addCriteria(archived ? criteria.is(true) : criteria.ne(true));
+        }
+        return bottleRepositoryMapper.toBottleList(mongoTemplate.find(query, BottleEntity.class));
+    }
+
+    @Override
+    public Optional<Bottle> updateTasting(UUID id, int quantity, String notes) {
+        Update update = new Update()
+                .set("quantity", quantity)
+                .set("notes", notes)
+                .set("archived", quantity == 0)
+                .set("updateDate", LocalDateTime.now());
+        FindAndModifyOptions options = FindAndModifyOptions.options().returnNew(true);
+        BottleEntity updated = mongoTemplate.findAndModify(
+                Query.query(Criteria.where("_id").is(id)), update, options, BottleEntity.class);
+        if (updated == null) {
+            updated = mongoTemplate.findAndModify(
+                    Query.query(Criteria.where("_id").is(MongoConfig.toLegacyBinary(id))),
+                    update, options, BottleEntity.class);
+        }
+        return Optional.ofNullable(updated).map(bottleRepositoryMapper::toBottle);
     }
 
 
