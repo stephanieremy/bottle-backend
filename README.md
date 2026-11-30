@@ -80,8 +80,12 @@ The API will be available at `http://localhost:8080`.
 | `GET` | `/bottle` | Get all bottles (optional `?type=RED` filter) |
 | `GET` | `/bottle/{id}` | Get a bottle by ID |
 | `POST` | `/bottle` | Create a new bottle |
-| `PUT` | `/bottle/{id}` | Update a bottle |
+| `PATCH` | `/bottle/{id}/tasting` | Update remaining quantity and tasting notes |
 | `DELETE` | `/bottle/{id}` | Delete a bottle |
+
+Add `?archived=true` to list archived bottles or `?archived=false` to list bottles in the cellar. Without this filter, the API returns both.
+
+The tasting endpoint accepts `{"quantity": 0, "notes": "Tasting notes"}` and archives the bottle when the remaining quantity is zero.
 
 ### Bottle payload example
 

@@ -14,9 +14,10 @@ public record BottleDTO(
         String customRegion,
         int vintage,
         WineType type,
-        int quantity,
+        Integer quantity,
         Double price,
         Integer score,
         LocalDateTime creationDate,
-        String notes
+        String notes,
+        boolean archived
 ) {}

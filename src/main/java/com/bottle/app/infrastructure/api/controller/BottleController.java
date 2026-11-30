@@ -6,6 +6,7 @@ import com.bottle.app.infrastructure.api.mapper.BottleMapper;
 import com.bottle.app.domain.bottle.WineType;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
@@ -36,9 +37,21 @@ public class BottleController {
     }
 
     @GetMapping()
-    public List<BottleDTO> getAllBottles(@RequestParam(required = false) WineType type){
-        return bottleMapper.toBottleDTOList(bottleUseCase.findAllBottles(type));
+    public List<BottleDTO> getAllBottles(@RequestParam(required = false) WineType type,
+                                         @RequestParam(required = false) Boolean archived) {
+        return bottleMapper.toBottleDTOList(bottleUseCase.findAllBottles(type, archived));
     }
+
+    @PatchMapping("{id}/tasting")
+    public BottleDTO updateTasting(@PathVariable UUID id, @RequestBody TastingUpdate request) {
+        if (request.quantity() == null || request.quantity() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Quantity must be zero or greater.");
+        }
+        return bottleMapper.toBottleDTO(
+                bottleUseCase.updateTasting(id, request.quantity(), request.notes()));
+    }
+
+    public record TastingUpdate(Integer quantity, String notes) {}
 
 
 }

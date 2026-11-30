@@ -66,6 +66,26 @@ class BottleServiceTest {
     }
 
     @Test
+    void createBottle_shouldArchiveOnlyExplicitZeroQuantity() {
+        Bottle emptyBottle = Bottle.builder().quantity(0).build();
+        Bottle legacyBottle = Bottle.builder().build();
+        when(bottleRepository.save(emptyBottle)).thenReturn(emptyBottle);
+        when(bottleRepository.save(legacyBottle)).thenReturn(legacyBottle);
+
+        assertThat(bottleService.createBottle(emptyBottle).isArchived()).isTrue();
+        assertThat(bottleService.createBottle(legacyBottle).isArchived()).isFalse();
+    }
+
+    @Test
+    void updateTasting_shouldReportMissingBottle() {
+        UUID id = UUID.randomUUID();
+        when(bottleRepository.updateTasting(id, 0, "Prête à boire")).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> bottleService.updateTasting(id, 0, "Prête à boire"))
+                .isInstanceOf(BottleNotFoundException.class);
+    }
+
+    @Test
     void findAllBottles_shouldReturnAllBottles_whenNoTypeFilter() {
         List<Bottle> bottles = List.of(
                 new Bottle(),

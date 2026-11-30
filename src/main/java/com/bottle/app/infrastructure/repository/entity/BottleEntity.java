@@ -37,4 +37,5 @@ public class BottleEntity {
     @LastModifiedDate
     private LocalDateTime updateDate;
     private String notes;
+    private boolean archived;
 }

@@ -26,4 +26,5 @@ public class Bottle {
     private Integer score;
     private LocalDateTime creationDate;
     private String notes;
+    private boolean archived;
 }
