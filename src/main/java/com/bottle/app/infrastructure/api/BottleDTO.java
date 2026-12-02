@@ -17,7 +17,6 @@ public record BottleDTO(
         WineType type,
         Integer quantity,
         Double price,
-        Integer score,
         LocalDateTime creationDate,
         String notes,
         boolean archived

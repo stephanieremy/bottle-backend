@@ -92,13 +92,13 @@ The tasting endpoint accepts `{"quantity": 0, "notes": "Tasting notes"}` and arc
 ```json
 {
   "name": "Château Margaux",
-  "designation": "Margaux, Bordeaux",
+  "appellation": "Margaux",
   "vintage": 2016,
   "type": "RED",
-  "region": "Bordeaux",
+  "region": "BORDEAUX_LEFT_BANK",
   "quantity": 6,
   "price": 380,
-  "score": 97
+  "notes": "Aromas of cherry and a long finish."
 }
 ```
 
