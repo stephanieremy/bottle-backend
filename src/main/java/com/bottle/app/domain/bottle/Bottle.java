@@ -24,6 +24,7 @@ public class Bottle {
     private WineType type;
     private Integer quantity;
     private Double price;
+    private Integer agingYears;
     private LocalDateTime creationDate;
     private String notes;
     private boolean archived;

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Tenuta Sant'Antonio",
+    "cuvee": "Monti Garbi",
+    "appellations": [
+      "Valpolicella DOC",
+      "Valpolicella Ripasso Superiore DOC",
+      "Valpolicella Superiore Ripasso DOC"
+    ],
+    "vintage": 2022,
+    "type": "RED",
+    "drinkFromYear": 2025,
+    "sourceName": "Tannico",
+    "sourceUrl": "https://www.tannico.com/products/valpolicella-superiore-ripasso-doc-monti-garbi-2022-tenuta-sant-antonio"
+  }
+]
