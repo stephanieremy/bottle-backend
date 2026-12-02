@@ -1,10 +1,12 @@
 package com.bottle.app.infrastructure.api.controller;
 
+import com.bottle.app.application.AgingEstimateService;
 import com.bottle.app.domain.BottleUseCase;
 import com.bottle.app.infrastructure.api.BottleDTO;
 import com.bottle.app.infrastructure.api.mapper.BottleMapper;
 import com.bottle.app.domain.bottle.WineType;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -17,19 +19,36 @@ public class BottleController {
 
     private final BottleUseCase bottleUseCase;
     private final BottleMapper bottleMapper;
+    private final AgingEstimateService agingEstimateService;
 
-    public BottleController(BottleUseCase bottleUseCase, BottleMapper bottleMapper) {
+    public BottleController(BottleUseCase bottleUseCase, BottleMapper bottleMapper, AgingEstimateService agingEstimateService) {
         this.bottleUseCase = bottleUseCase;
         this.bottleMapper = bottleMapper;
+        this.agingEstimateService = agingEstimateService;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public BottleDTO saveBottle(@RequestBody BottleDTO bottleDTO) {
+        if (bottleDTO.agingYears() != null && bottleDTO.agingYears() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Aging years must be zero or greater.");
+        }
         return bottleMapper.toBottleDTO(
                 bottleUseCase.createBottle(bottleMapper.toBottle(bottleDTO))
         );
     }
+
+    @PostMapping("aging-estimate")
+    public ResponseEntity<AgingEstimateService.Estimate> estimateAging(@RequestBody AgingEstimateRequest request) {
+        if (request.name() == null || request.name().isBlank() || request.vintage() <= 0 || request.type() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Name, vintage and wine type are required.");
+        }
+        return agingEstimateService.estimate(request.name(), request.cuvee(), request.appellation(), request.vintage(), request.type())
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
+    public record AgingEstimateRequest(String name, String cuvee, String appellation, int vintage, WineType type) {}
 
     @GetMapping("{id}")
     public BottleDTO getBottle(@PathVariable UUID id){
