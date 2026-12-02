@@ -32,7 +32,6 @@ public class BottleEntity {
     private WineType type;
     private Integer quantity;
     private Double price;
-    private Integer score;
     @CreatedDate
     private LocalDateTime creationDate;
     @LastModifiedDate
